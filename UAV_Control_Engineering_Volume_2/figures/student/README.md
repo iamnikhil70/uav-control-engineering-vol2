@@ -1,3 +1,3 @@
-# Your figures
+# Student-generated figures
 
-Daily MATLAB labs save labelled plots here. To use one in a report, retain its source CSV, configuration and software release. The images in the sibling `reference` directory come from the independent Python simulation.
+Place figures from your own MATLAB or Simulink experiments here. The Day 08 script saves `day08.png` after running; this image has not yet been committed.

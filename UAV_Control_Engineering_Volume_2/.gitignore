@@ -1,12 +1,10 @@
-# Local software caches and transient editor files
-slprj/
-*.slxc
+# Temporary MATLAB and Simulink files
 *.asv
 *.autosave
+*.m~
+*.slxc
+slprj/
+sccprj/
 __pycache__/
-.DS_Store
-# Generated personal runs. Add selected evidence deliberately.
-results/student/*
-!results/student/README.md
-figures/student/*
-!figures/student/README.md
+
+# Keep verified student-generated CSV and PNG outputs tracked.

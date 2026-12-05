@@ -1,8 +1,7 @@
-% Start in the extracted project root. Safe to rerun between labs.
+% Start in the project folder. Safe to rerun between experiments.
 project_root = fileparts(mfilename('fullpath'));
-addpath(project_root,fullfile(project_root,'config'),fullfile(project_root,'matlab'), ...
-    fullfile(project_root,'simulink'),fullfile(project_root,'simulink','models'), ...
-    fullfile(project_root,'experiments'));
+addpath(project_root, fullfile(project_root,'config'), ...
+    fullfile(project_root,'matlab'));
 figure_dir = fullfile(project_root,'figures','student');
 result_dir = fullfile(project_root,'results','student');
 if ~isfolder(result_dir), mkdir(result_dir); end

@@ -1,5 +1,0 @@
-experiment_id,case,platform_release,revision,input_profile,quantity,unit,prediction,observed_value,allowed_error,actual_residual,status,evidence_file
-E08,ideal,enter locally,enter locally,0.4 N at 1 s,z at 6 s,m,2.5,,1e-7,,pending,
-E09,nominal drag,enter locally,enter locally,0.4 N at 1 s,v at 3.5 s,m/s,0.3160602794,,1e-7,,pending,
-E10,nominal lag,enter locally,enter locally,0.4 N at 1 s,u at 1.15 s,N,0.2528482235,,1e-7,,pending,
-E14a,limited,enter locally,enter locally,registered capstone,peak thrust bound violation,N,0,,1e-8,,pending,

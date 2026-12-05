@@ -1,0 +1,24 @@
+# MATLAB temporary files
+*.asv
+*.autosave
+*.m~
+
+# Simulink cache and generated files
+*.slxc
+slprj/
+sccprj/
+*_ert_rtw/
+*_grt_rtw/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Credentials
+.env
+*.pem
+*.key

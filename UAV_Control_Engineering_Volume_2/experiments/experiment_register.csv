@@ -1,0 +1,12 @@
+id,day,question,controlled_change,common_conditions,independent_witness,output_or_record
+E08,8,Recover ideal reference,ideal ODE and SS,0.4 N at 1 s to 6 s,constant acceleration,day08.csv
+E09,9,Identify drag effects,drag 0/0.4/0.8/1.6 N s per m,E08 forcing and mass,closed-form velocity and altitude,day09_drag_*.csv
+E10,10,Measure actuator buildup,tau 0/0.15/0.30 s,drag 0.8 and same force step,exponential and matrix propagation,day10_tau_*.csv
+E11a,11,Isolate clipping,5 N request,nominal lag and bounds,2.38 N exponential,day11_actuator.csv
+E11b,11,Test windup at release,unlimited vs bounded AW off/on,4 m pulse from 1 to 5 s,integral sign and release force,day11_aw.csv and day11_windup.csv and day11_free.csv
+E12,12,Compare nominal feedforward and feedback,preset impulse vs Kp 2,1 m reference and -0.4 N sustained at 20 s,impulse area and exact forced oscillator,day12_open.csv and day12_closed.csv
+E13,13,Relate poles to demand,pole rate 0.75/1/1.35 on two plants,1 m reference and no limits,closed-loop polynomial and linear step response,day13_gain_record.csv
+E14a,14,Compare plant refinements,ideal then drag then lag then limit,shared 1 m step and -1 N load pulse,force balance and reference trace,day14_metrics.csv
+E14b,14,Isolate disturbance,disable load for each twin,all other case settings identical,loaded minus clean altitude,day14_*_clean.csv
+E14c,14,Check numerical consistency,step refinement and implementation,exactly aligned forcing events,momentum integral and closed forms,verification.csv and simulink_checks.csv
+E14d,14,Check steady compensation,keep -1 N load until 60 s,nominal feasible constrained bench,integral force approaches +1 N,reference/verification.csv

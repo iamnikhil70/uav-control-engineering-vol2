@@ -1,6 +1,6 @@
 # UAV Control Engineering — Volume 2 (project folder)
 
-This directory holds the executed Day 08 and Day 09 MATLAB experiments, their exported results, and saved Simulink diagrams.
+This is the working folder for my Day 08 and Day 09 MATLAB and Simulink experiments. I've kept the models, generated data, figures, and experiment notes together.
 
 - [Repository overview and progress](../README.md)
 - [Engineering notebook](docs/engineering_notebook.md)
@@ -19,6 +19,6 @@ day09_drag_model
 
 The scripts write `results/student/day08.csv`, the four `day09_drag_*.csv` traces, and the corresponding figures in `figures/student/`.
 
-Saved models `simulink/models/day08_baseline.slx` and `simulink/models/day09_drag.slx` were manually built and verified by the learner, according to their direct report. Detailed verification logs have not been separately inspected.
+I built and verified `simulink/models/day08_baseline.slx` and `simulink/models/day09_drag.slx` manually. I may add the Simulink verification screenshots and detailed numerical checks later.
 
-**Provenance:** The baseline code is from the supplied learning companion; the exported runs are the learner's committed evidence. No later-day exercise is claimed complete.
+I use the supplied companion code as my MATLAB baseline and keep my own executed results and Simulink models here. Days 10–14 are still ahead.

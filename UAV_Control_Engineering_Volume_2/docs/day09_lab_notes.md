@@ -58,7 +58,7 @@ Each CSV has 601 output records, at 0.01 s intervals over 0–6 s.
 | 0.8 | 2.50 | 0.500 | 0.432332 | 1.419169 |
 | 1.6 | 1.25 | 0.250 | 0.245421 | 0.943224 |
 
-**Independent verification of exported traces:** Recomputed \(v\) and \(z\) at every CSV time using the formulas above. The maximum absolute errors were:
+**Verification using the saved CSVs:** I compared the exported numerical results with the analytical equations. Recomputed \(v\) and \(z\) at every CSV time using the formulas above. The maximum absolute errors were:
 
 | \(k_d\) N·s/m | Max velocity error (m/s) | Max altitude error (m) |
 | ---: | ---: | ---: |
@@ -84,11 +84,11 @@ All eight comparisons pass the \(10^{-7}\) tolerance.
 - [Velocity plot](../figures/student/day09_v.png)
 - [Altitude plot](../figures/student/day09_z.png)
 - [CSV: 0](../results/student/day09_drag_0.csv), [0.4](../results/student/day09_drag_0.4.csv), [0.8](../results/student/day09_drag_0.8.csv), [1.6](../results/student/day09_drag_1.6.csv)
-- [Simulink model](../simulink/models/day09_drag.slx) — manually built and verified by learner (self-reported); independent numerical log not reviewed
+- [My Simulink model](../simulink/models/day09_drag.slx) — manually built and verified; detailed comparison log not uploaded
 
 ## Limitations and next tasks
 
 - The \(k_d\) values are chosen for teaching, not measured from a UAV. No aerodynamic parameter identification has been performed.
 - No measured flight tests, wind model or nonlinear rotor aerodynamics.
-- Optionally add a reproducible Simulink verification trace or screenshot. The zero-thrust coast-down test remains to be documented.
-- Day 10 will introduce motor/actuator lag after these checks are complete.
+- I may add a Simulink verification screenshot or trace and still want to document a zero-thrust coast-down test.
+- My next topic is Day 10: motor and actuator lag.

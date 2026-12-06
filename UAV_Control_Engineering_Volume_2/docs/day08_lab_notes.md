@@ -1,6 +1,6 @@
 # Day 08 — Ideal vertical-motion laboratory
 
-**Status:** MATLAB experiment performed, exported and analytically verified. The learner reports manually constructing and verifying the committed native Simulink model. Independent Simulink numerical logs have not been reviewed.
+**Status:** I completed the MATLAB experiment, checked it against the analytical solution, and built and verified the Simulink model. The MATLAB CSV and plot are saved in this repository.
 
 ## Purpose
 Recover the ideal open-loop UAV vertical plant, verify a force-to-motion model against the constant-acceleration law, and establish a zero-drag baseline for Day 09.
@@ -21,7 +21,7 @@ z(t)=0.1\max(t-1,0)^2.
 
 ## Observed results
 
-The learner ran `startup_volume2` and `day08_baseline_review` and provided the MATLAB screenshot and printed numerical residuals. The exported file contains **601 samples** at 0.01 s reporting intervals.
+I ran `startup_volume2` and `day08_baseline_review`, checked the plot and MATLAB residuals, and saved the experiment outputs. The exported file contains **601 samples** at 0.01 s reporting intervals.
 
 | Quantity at t = 6 s | Committed CSV |
 | --- | ---: |
@@ -29,7 +29,7 @@ The learner ran `startup_volume2` and `day08_baseline_review` and provided the M
 | Vertical velocity | 1.00000000000001 m/s |
 | Actual total thrust | 20.02 N |
 
-The original MATLAB printout reported:
+My MATLAB Command Window reported:
 
 | Check | Maximum absolute residual |
 | --- | ---: |
@@ -50,9 +50,9 @@ The blue numerical ODE and orange analytical altitude curves overlap in the reco
 - [MATLAB script](../matlab/day08_baseline_review.m)
 - [Exported CSV](../results/student/day08.csv)
 - [Altitude plot](../figures/student/day08.png)
-- [Saved Simulink model](../simulink/models/day08_baseline.slx) — manually built and verified by the learner (self-reported); no separately inspected verification log
+- [My Simulink model](../simulink/models/day08_baseline.slx) — manually constructed and verified; detailed error log not uploaded
 
 ## Open work
 
-- Optionally record the Simulink solver release, verification screenshots and numerical comparison values for reproducibility.
-- Do not call the model hardware-validated.
+- I may add Simulink verification screenshots, solver information, and a numerical comparison later.
+- This is a mathematical simulation, not a physical flight test.

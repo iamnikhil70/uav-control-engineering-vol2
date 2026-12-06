@@ -1,6 +1,6 @@
 # Day 09 — Drag sensitivity and velocity damping
 
-**Status:** MATLAB coefficient sweep executed and committed CSV results independently checked against the analytical model. Two plots are committed. The learner reports manually constructing and verifying the committed `day09_drag.slx` Simulink model; detailed numerical Simulink logs have not been independently reviewed.
+**Status:** I completed the MATLAB drag sweep, saved and checked the CSV results against the analytical model, generated two comparison plots, and manually built and verified my `day09_drag.slx` Simulink model. I haven't uploaded detailed numerical Simulink logs yet.
 
 ## Objective
 

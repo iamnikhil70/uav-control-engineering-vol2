@@ -2,7 +2,7 @@
 
 A hands-on MATLAB/Simulink learning log for UAV vertical dynamics and control. This repository is organized by **experiments actually performed**, not by the full companion's future-day syllabus.
 
-**Current milestone: Day 09 — MATLAB drag sensitivity study completed and numerically checked.** Day 08 ideal-plant verification is also complete. Day 08 and Day 09 native Simulink model files are present, but their execution and independent Simulink-to-analytical verification have **not** been documented.
+**Current milestone: Day 09 — MATLAB drag sensitivity study completed and numerically checked.** Day 08 ideal-plant verification is also complete. The Day 08 and Day 09 Simulink models were **manually built and verified by the learner**, as reported directly by the learner. Detailed Simulink numerical logs and tolerances have not been supplied for independent inspection.
 
 [Volume 1 repository](https://github.com/iamnikhil70/uav-control-engineering-vol1) · [Day 08 notes](UAV_Control_Engineering_Volume_2/docs/day08_lab_notes.md) · [Day 09 notes](UAV_Control_Engineering_Volume_2/docs/day09_lab_notes.md) · [Engineering notebook](UAV_Control_Engineering_Volume_2/docs/engineering_notebook.md)
 
@@ -12,7 +12,7 @@ A hands-on MATLAB/Simulink learning log for UAV vertical dynamics and control. T
 | --- | --- | --- | --- |
 | Day 08 | Ideal vertical motion, \(m\ddot z=u\) | MATLAB source, 601-row CSV, altitude figure, four residuals | **MATLAB verified** |
 | Day 09 | Linear velocity-dependent drag, \(m\ddot z+k_d\dot z=u\) | MATLAB source, four 601-row CSVs, velocity and altitude figures | **MATLAB verified** |
-| Day 08–09 Simulink | Native model files | `day08_baseline.slx` and `day09_drag.slx` | **Files present; execution not independently verified** |
+| Day 08–09 Simulink | Learner-built, learner-verified models | `day08_baseline.slx` and `day09_drag.slx` | **Completed and verified by learner's report; independent numerical evidence not recorded** |
 | Day 10–14 | Motor lag, saturation, feedback, PID, integration | No completed experimental records here | **Not completed** |
 
 ## Plant and input convention
@@ -94,6 +94,6 @@ The directory also contains `matlab/startup_volume2.m`, a duplicate of the root 
 
 The baseline MATLAB scripts, parameters and reusable functions originate from the supplied learning companion. The learner ran the Day 08 and Day 09 MATLAB experiments and committed the resulting CSV and PNG evidence. The notebook distinguishes measured-on-file results, analytically derived predictions, and outstanding verification.
 
-The original full companion remains recoverable from [`archive/initial-companion-import`](https://github.com/iamnikhil70/uav-control-engineering-vol2/tree/archive/initial-companion-import). This repository does not claim measured flight data, identified aerodynamic parameters, or independently validated native Simulink outputs.
+The original full companion remains recoverable from [`archive/initial-companion-import`](https://github.com/iamnikhil70/uav-control-engineering-vol2/tree/archive/initial-companion-import). The Day 08 and Day 09 Simulink models were built and checked by the learner. This repository does not claim measured flight data, identified aerodynamic parameters, or independently inspected numerical Simulink verification logs.
 
-**Next:** document a Simulink execution check and coast-down test, then begin Day 10 when ready.
+**Next:** optionally add Simulink verification screenshots or exported logs for reproducibility, perform the coast-down test, then begin Day 10 when ready.

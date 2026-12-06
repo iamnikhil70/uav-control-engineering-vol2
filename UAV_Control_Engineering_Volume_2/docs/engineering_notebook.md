@@ -18,7 +18,7 @@ This notebook records **observed experiments and checks**, not projected course 
 
 **Artifacts:** [CSV](../results/student/day08.csv), [plot](../figures/student/day08.png), [full lab record](day08_lab_notes.md).
 
-**Outstanding:** Independent native Simulink run and verification evidence.
+**Simulink:** The learner reports manually building and verifying `day08_baseline.slx`. The model is committed. No numerical verification log has been independently inspected.
 
 ---
 
@@ -45,9 +45,9 @@ The recomputed maximum error across these four runs was no greater than 9.99e-15
 
 **Interpretation:** Drag opposes velocity and reduces the net accelerating force. Larger damping coefficients result in lower ultimate velocities and faster approach to those lower limits. Altitude continues to accumulate as long as velocity is positive; damping is not an altitude-hold controller.
 
-**Artifacts:** [Full Day 09 lab notes](day09_lab_notes.md), [velocity figure](../figures/student/day09_v.png), [altitude figure](../figures/student/day09_z.png), and four CSVs linked from the lab record. A `day09_drag.slx` file is committed, but no verified native Simulink comparison has yet been recorded.
+**Artifacts:** [Full Day 09 lab notes](day09_lab_notes.md), [velocity figure](../figures/student/day09_v.png), [altitude figure](../figures/student/day09_z.png), and four CSVs linked from the lab record. The learner reports manually building and verifying the committed `day09_drag.slx` model. Detailed numerical Simulink comparison logs were not independently inspected.
 
-**Outstanding:** Verify the native Simulink model, perform the zero-input coast-down exercise, record software versions and document any parameter variations done independently.
+**Outstanding:** Optionally attach reproducible Simulink verification screenshots/logs, perform the zero-input coast-down exercise, record software versions and document any parameter variations.
 
 ---
 

@@ -19,6 +19,6 @@ day09_drag_model
 
 The scripts write `results/student/day08.csv`, the four `day09_drag_*.csv` traces, and the corresponding figures in `figures/student/`.
 
-Saved models `simulink/models/day08_baseline.slx` and `simulink/models/day09_drag.slx` are present. Their independent native simulation verification is still an open task.
+Saved models `simulink/models/day08_baseline.slx` and `simulink/models/day09_drag.slx` were manually built and verified by the learner, according to their direct report. Detailed verification logs have not been separately inspected.
 
 **Provenance:** The baseline code is from the supplied learning companion; the exported runs are the learner's committed evidence. No later-day exercise is claimed complete.

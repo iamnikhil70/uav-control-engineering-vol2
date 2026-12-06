@@ -1,6 +1,6 @@
 # Day 08 — Ideal vertical-motion laboratory
 
-**Status:** MATLAB experiment performed, exported and analytically verified. Native Simulink model file is committed, but independent Simulink execution/verification is not yet documented.
+**Status:** MATLAB experiment performed, exported and analytically verified. The learner reports manually constructing and verifying the committed native Simulink model. Independent Simulink numerical logs have not been reviewed.
 
 ## Purpose
 Recover the ideal open-loop UAV vertical plant, verify a force-to-motion model against the constant-acceleration law, and establish a zero-drag baseline for Day 09.
@@ -50,9 +50,9 @@ The blue numerical ODE and orange analytical altitude curves overlap in the reco
 - [MATLAB script](../matlab/day08_baseline_review.m)
 - [Exported CSV](../results/student/day08.csv)
 - [Altitude plot](../figures/student/day08.png)
-- [Saved Simulink model](../simulink/models/day08_baseline.slx) — file present, runtime validation pending
+- [Saved Simulink model](../simulink/models/day08_baseline.slx) — manually built and verified by the learner (self-reported); no separately inspected verification log
 
 ## Open work
 
-- Record solver release and independent Simulink-to-analytic comparison if/when run.
+- Optionally record the Simulink solver release, verification screenshots and numerical comparison values for reproducibility.
 - Do not call the model hardware-validated.

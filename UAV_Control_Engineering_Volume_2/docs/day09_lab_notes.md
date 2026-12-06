@@ -1,6 +1,6 @@
 # Day 09 — Drag sensitivity and velocity damping
 
-**Status:** MATLAB coefficient sweep executed and the committed CSV results independently compared with the analytical model. Two plotted outputs are committed. A native `day09_drag.slx` model is committed, but a verified Simulink run has not been documented.
+**Status:** MATLAB coefficient sweep executed and committed CSV results independently checked against the analytical model. Two plots are committed. The learner reports manually constructing and verifying the committed `day09_drag.slx` Simulink model; detailed numerical Simulink logs have not been independently reviewed.
 
 ## Objective
 
@@ -84,11 +84,11 @@ All eight comparisons pass the \(10^{-7}\) tolerance.
 - [Velocity plot](../figures/student/day09_v.png)
 - [Altitude plot](../figures/student/day09_z.png)
 - [CSV: 0](../results/student/day09_drag_0.csv), [0.4](../results/student/day09_drag_0.4.csv), [0.8](../results/student/day09_drag_0.8.csv), [1.6](../results/student/day09_drag_1.6.csv)
-- [Simulink model](../simulink/models/day09_drag.slx) — saved artifact, execution not independently checked
+- [Simulink model](../simulink/models/day09_drag.slx) — manually built and verified by learner (self-reported); independent numerical log not reviewed
 
 ## Limitations and next tasks
 
 - The \(k_d\) values are chosen for teaching, not measured from a UAV. No aerodynamic parameter identification has been performed.
 - No measured flight tests, wind model or nonlinear rotor aerodynamics.
-- A native Simulink run, numerical comparison against the MATLAB trace and a zero-thrust coast-down test are still to be documented.
+- Optionally add a reproducible Simulink verification trace or screenshot. The zero-thrust coast-down test remains to be documented.
 - Day 10 will introduce motor/actuator lag after these checks are complete.

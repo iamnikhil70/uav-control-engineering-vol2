@@ -1,68 +1,99 @@
 # UAV Control Engineering — Volume 2
 
-A learning-by-doing repository for UAV vertical dynamics, MATLAB, and Simulink.
+A hands-on MATLAB/Simulink learning log for UAV vertical dynamics and control. This repository is organized by **experiments actually performed**, not by the full companion's future-day syllabus.
 
-**Current progress: Day 08 MATLAB baseline completed and numerically verified.** This repository intentionally contains only the completed Day 08 milestone and the supporting starter code required to reproduce it. Days 09–14 are **not** claimed as completed.
+**Current milestone: Day 09 — MATLAB drag sensitivity study completed and numerically checked.** Day 08 ideal-plant verification is also complete. Day 08 and Day 09 native Simulink model files are present, but their execution and independent Simulink-to-analytical verification have **not** been documented.
 
-## Day 08 — Ideal vertical plant
+[Volume 1 repository](https://github.com/iamnikhil70/uav-control-engineering-vol1) · [Day 08 notes](UAV_Control_Engineering_Volume_2/docs/day08_lab_notes.md) · [Day 09 notes](UAV_Control_Engineering_Volume_2/docs/day09_lab_notes.md) · [Engineering notebook](UAV_Control_Engineering_Volume_2/docs/engineering_notebook.md)
 
-The upward-positive near-hover vertical model is
+## Progress
 
-```text
-m*z_ddot = u,  where u = total_thrust - m*g
-```
+| Lab | Topic | Evidence | Status |
+| --- | --- | --- | --- |
+| Day 08 | Ideal vertical motion, \(m\ddot z=u\) | MATLAB source, 601-row CSV, altitude figure, four residuals | **MATLAB verified** |
+| Day 09 | Linear velocity-dependent drag, \(m\ddot z+k_d\dot z=u\) | MATLAB source, four 601-row CSVs, velocity and altitude figures | **MATLAB verified** |
+| Day 08–09 Simulink | Native model files | `day08_baseline.slx` and `day09_drag.slx` | **Files present; execution not independently verified** |
+| Day 10–14 | Motor lag, saturation, feedback, PID, integration | No completed experimental records here | **Not completed** |
 
-For a 2 kg UAV, a +0.4 N incremental-thrust step at t = 1 s gives an acceleration of 0.2 m/s². At 6 s the analytical predictions are **1.0 m/s** velocity and **2.5 m** altitude.
+## Plant and input convention
 
-The MATLAB run was completed locally. The supplied screenshot showed four maximum absolute residuals:
+- Upward-positive vertical coordinate \(z\); speed \(v=\dot z\).
+- Illustrative mass \(m=2\,\mathrm{kg}\), gravity \(g=9.81\,\mathrm{m/s^2}\).
+- Hover thrust \(T_0=mg=19.62\,\mathrm N\).
+- Input \(u=T-T_0\) is **incremental thrust**, not total thrust.
+- Step input: \(u=+0.4\,\mathrm N\) at \(t=1\,\mathrm s\), with simulation ending at \(6\,\mathrm s\).
+- Day 08 ignores drag; Day 09 assumes the illustrative effective law \(F_d=-k_dv\), with zero motor lag, no feedback control, and no thrust clipping.
 
-| Comparison | Maximum absolute residual |
-| --- | ---: |
-| ODE vs analytical altitude | 8.44 × 10⁻¹⁵ m |
-| ODE vs analytical velocity | 9.33 × 10⁻¹⁵ m/s |
-| State-space vs analytical altitude | 1.11 × 10⁻¹⁴ m |
-| State-space vs analytical velocity | 7.8 × 10⁻¹⁶ m/s |
+These are simplified simulations, **not a validated flight model**.
 
-All passed the script's 1e-7 tolerance. **The locally generated Day 08 CSV and PNG have not yet been committed to GitHub.** Native Simulink verification has not been demonstrated.
+## Day 08 — Ideal plant
 
-## Reproduce the MATLAB experiment
+\[
+m\ddot z=u,\qquad G_z(s)=\frac{1}{ms^2}.
+\]
 
-Requirements: MATLAB and Control System Toolbox.
+After 5 seconds of +0.4 N incremental thrust, the recorded final altitude is approximately **2.5000 m** and final velocity **1.0000 m/s**. Reported MATLAB comparison residuals were below \(1.2\times10^{-14}\). See [Day 08 lab notes](UAV_Control_Engineering_Volume_2/docs/day08_lab_notes.md) and the [CSV](UAV_Control_Engineering_Volume_2/results/student/day08.csv) / [plot](UAV_Control_Engineering_Volume_2/figures/student/day08.png).
 
-1. Open MATLAB with Current Folder set to `UAV_Control_Engineering_Volume_2`.
-2. Run:
+## Day 09 — Aerodynamic damping
+
+\[
+m\ddot z+k_d\dot z=u,\qquad
+G_v(s)=\frac{1}{ms+k_d},\qquad
+G_z(s)=\frac{1}{s(ms+k_d)}.
+\]
+
+The script compares \(k_d=0,0.4,0.8,1.6\) N·s/m. At \(t=6\) s:
+
+| \(k_d\) (N·s/m) | Time constant \(m/k_d\) (s) | Terminal speed \(u/k_d\) (m/s) | Recorded speed (m/s) | Recorded altitude (m) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | — | No finite terminal speed | 1.000000 | 2.500000 |
+| 0.4 | 5.00 | 1.000 | 0.632121 | 1.839397 |
+| 0.8 | 2.50 | 0.500 | 0.432332 | 1.419169 |
+| 1.6 | 1.25 | 0.250 | 0.245421 | 0.943224 |
+
+All four exported trajectories independently matched the analytical velocity and altitude response to better than \(10^{-7}\) in their respective units. These residuals were recalculated from the committed CSV files; see [Day 09 notes](UAV_Control_Engineering_Volume_2/docs/day09_lab_notes.md).
+
+The important distinction: **velocity approaches a terminal value, but altitude continues accumulating as long as the terminal velocity is nonzero**.
+
+Evidence:
+- [Velocity comparison](UAV_Control_Engineering_Volume_2/figures/student/day09_v.png) / [Altitude comparison](UAV_Control_Engineering_Volume_2/figures/student/day09_z.png)
+- [CSV, no drag](UAV_Control_Engineering_Volume_2/results/student/day09_drag_0.csv), [0.4](UAV_Control_Engineering_Volume_2/results/student/day09_drag_0.4.csv), [0.8](UAV_Control_Engineering_Volume_2/results/student/day09_drag_0.8.csv), [1.6](UAV_Control_Engineering_Volume_2/results/student/day09_drag_1.6.csv)
+
+## Reproduce the MATLAB experiments
+
+Requirements: MATLAB and Control System Toolbox. Open MATLAB with Current Folder set to `UAV_Control_Engineering_Volume_2` (not the outer Git repository directory).
 
 ```matlab
 startup_volume2
 day08_baseline_review
+day09_drag_model
 ```
 
-3. Inspect the residuals and the two overlapping altitude traces. The script saves:
-   - `UAV_Control_Engineering_Volume_2/results/student/day08.csv`
-   - `UAV_Control_Engineering_Volume_2/figures/student/day08.png`
+The scripts write into `results/student/` and `figures/student/`. Day 09 checks numerical ODE output against the analytical solution for each of the four coefficients and uses an assertion tolerance of \(10^{-7}\).
 
-4. Commit the generated evidence after verifying it.
-
-## Repository layout
+## Layout
 
 ```text
 UAV_Control_Engineering_Volume_2/
 ├── startup_volume2.m
-├── config/                   # baseline configuration helpers
-├── matlab/                   # Day 08 script and reusable simulation helpers
-├── docs/day08_lab_notes.md   # documented results, assumptions, limitations
-├── results/student/          # your numerical output (Day 08 CSV to add)
-└── figures/student/          # your generated graph (Day 08 PNG to add)
+├── config/                    # supplied parameter and case setup
+├── matlab/                    # Day 08/09 scripts and simulation helpers
+├── simulink/                  # construction helper and saved Day 08/09 models
+│   └── models/
+├── results/student/           # exported experiment CSVs
+├── figures/student/           # exported experiment PNGs
+└── docs/
+    ├── engineering_notebook.md
+    ├── day08_lab_notes.md
+    └── day09_lab_notes.md
 ```
 
-**Provenance:** The baseline MATLAB scripts and helpers originate from the supplied Volume 2 companion. The confirmed Day 08 numerical run is the learner's work. This README does not represent starter code, prebuilt plots, or later-day simulations as independently developed or completed.
+The directory also contains `matlab/startup_volume2.m`, a duplicate of the root startup script. Use the root `startup_volume2.m`. Some supplied general Simulink helper files mention future labs; their presence is not evidence those labs were performed.
 
-## Next steps
+## Evidence standards and provenance
 
-- Upload `day08.csv` and `day08.png` generated by the MATLAB run.
-- Build and verify the equivalent Simulink model, then commit that evidence.
-- Begin Day 09 only after completing the Day 08 experiment record.
+The baseline MATLAB scripts, parameters and reusable functions originate from the supplied learning companion. The learner ran the Day 08 and Day 09 MATLAB experiments and committed the resulting CSV and PNG evidence. The notebook distinguishes measured-on-file results, analytically derived predictions, and outstanding verification.
 
-Volume 1: [uav-control-engineering-vol1](https://github.com/iamnikhil70/uav-control-engineering-vol1)
+The original full companion remains recoverable from [`archive/initial-companion-import`](https://github.com/iamnikhil70/uav-control-engineering-vol2/tree/archive/initial-companion-import). This repository does not claim measured flight data, identified aerodynamic parameters, or independently validated native Simulink outputs.
 
-The imported full companion is retained for recovery in the `archive/initial-companion-import` branch, rather than being presented on `main` as completed work.
+**Next:** document a Simulink execution check and coast-down test, then begin Day 10 when ready.

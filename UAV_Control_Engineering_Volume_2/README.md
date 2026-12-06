@@ -1,7 +1,24 @@
-# Volume 2 — Current MATLAB experiment
+# UAV Control Engineering — Volume 2 (project folder)
 
-The full repository overview, verified progress, and reproduction instructions are in [the root README](../README.md).
+This directory holds the executed Day 08 and Day 09 MATLAB experiments, their exported results, and saved Simulink diagrams.
 
-Run `startup_volume2` followed by `day08_baseline_review` from this directory in MATLAB.
+- [Repository overview and progress](../README.md)
+- [Engineering notebook](docs/engineering_notebook.md)
+- [Day 08 lab log](docs/day08_lab_notes.md)
+- [Day 09 lab log](docs/day09_lab_notes.md)
 
-This directory contains only Day 08 plus the starter functions required by that experiment. Outputs created on the learner's computer can be saved to `results/student/day08.csv` and `figures/student/day08.png`. Refer to [the Day 08 laboratory record](docs/day08_lab_notes.md) for actual observed residuals and outstanding tasks.
+## Run
+
+Set MATLAB's **Current Folder** to this directory and execute:
+
+```matlab
+startup_volume2
+day08_baseline_review
+day09_drag_model
+```
+
+The scripts write `results/student/day08.csv`, the four `day09_drag_*.csv` traces, and the corresponding figures in `figures/student/`.
+
+Saved models `simulink/models/day08_baseline.slx` and `simulink/models/day09_drag.slx` are present. Their independent native simulation verification is still an open task.
+
+**Provenance:** The baseline code is from the supplied learning companion; the exported runs are the learner's committed evidence. No later-day exercise is claimed complete.

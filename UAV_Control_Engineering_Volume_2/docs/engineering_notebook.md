@@ -51,8 +51,38 @@ The maximum error calculated from my saved CSV data was no greater than 9.99e-15
 
 ---
 
-## Next notebook entry — Day 10 (not started)
+## Entry 03 — Day 10 | Actuator lag
 
-I'll add my Day 10 entry after running the actuator-lag experiments. I plan to record my predictions, equations, settings, plots, error checks, and conclusions.
+**Date:** December 7–8, 2026. My Day 10 data and model were committed in `0ec371b` and `b0af0df`.
 
-**Reminder to myself:** A simulation matching the analytical equations shows the numerical model is consistent. It doesn't mean the drag coefficient has been measured on a real UAV.
+**Question:** What changes when the force commanded by the controller is not immediately available at the vehicle?
+
+**Model:** I used \(\tau_m\dot u+u=u_c\) for the actuator and \(m\dot v=u-k_dv\) for the 2 kg damped vehicle. The illustrative parameters were \(k_d=0.8\) N·s/m, \(u_c=0.4\) N applied at \(t=1\) s, and \(\tau_m=0,0.15,0.30\) s.
+
+**What I did:** I ran the three actuator cases, saved three CSV trajectories and two comparison plots, and built and checked the `day10_actuator.slx` Simulink model manually.
+
+**Recorded results:**
+
+| \(\tau_m\) s | Actual thrust increment at 1.15 s (N) | Velocity at 6 s (m/s) | Altitude at 6 s (m) |
+| ---: | ---: | ---: | ---: |
+| 0 | 0.400000 | 0.432332 | 1.419169 |
+| 0.15 | 0.252848 | 0.428013 | 1.354967 |
+| 0.30 | 0.157388 | 0.423105 | 1.292238 |
+
+**Checks:** I used the first-order exponential force law to check the exported thrust samples. The largest absolute force error was about 6.7e-11 N. The saved Simulink model was checked using its force, velocity, and altitude responses; I haven't added independent numerical Simulink error logs.
+
+**What I learned:** A lagged actuator delivers less force during early thrust buildup. That changes acceleration, then velocity, and finally accumulated altitude. Equal eventual thrust does not imply equal altitude. Once two vehicles have the same velocity, an existing position gap remains unless a relative-velocity difference is introduced.
+
+**Artifacts:** [Full Day 10 notes](day10_lab_notes.md), [force plot](../figures/student/day10_force.png), [altitude plot](../figures/student/day10_z.png), [Simulink model](../simulink/models/day10_actuator.slx).
+
+**Reproducibility note:** The Day 10 MATLAB script is not on the current main branch. The experiment CSVs and figures are committed.
+
+---
+
+## Modeling fundamentals — Current study focus
+
+I am working on deriving equations for unfamiliar mechanical, electrical, and electromechanical systems from physical laws, then converting them into transfer functions and state-space form. This is a separate foundation exercise, **not** a claim that I have completed or mastered every modeling method.
+
+Next I plan to attempt an unfamiliar rotational inertia-and-damper problem independently, check my chosen states and signs, and verify the transfer function from the state-space model before continuing to Day 11.
+
+**Reminder to myself:** Agreement between a simulation and its assumed mathematical model is not proof that its parameters accurately describe a physical UAV.

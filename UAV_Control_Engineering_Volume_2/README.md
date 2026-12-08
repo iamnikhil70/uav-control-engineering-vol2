@@ -1,15 +1,12 @@
-# UAV Control Engineering — Volume 2 (project folder)
+# UAV Control Engineering — Volume 2 | Working Directory
 
-This is the working folder for my Day 08 and Day 09 MATLAB and Simulink experiments. I've kept the models, generated data, figures, and experiment notes together.
+This is my working directory for the MATLAB and Simulink UAV vertical-dynamics experiments completed through Day 10.
 
-- [Repository overview and progress](../README.md)
-- [Engineering notebook](docs/engineering_notebook.md)
-- [Day 08 lab log](docs/day08_lab_notes.md)
-- [Day 09 lab log](docs/day09_lab_notes.md)
+[Full README](../README.md) · [Engineering notebook](docs/engineering_notebook.md) · [Day 10 lab record](docs/day10_lab_notes.md)
 
-## Run
+## Run the available MATLAB scripts
 
-Set MATLAB's **Current Folder** to this directory and execute:
+From this folder in MATLAB:
 
 ```matlab
 startup_volume2
@@ -17,8 +14,16 @@ day08_baseline_review
 day09_drag_model
 ```
 
-The scripts write `results/student/day08.csv`, the four `day09_drag_*.csv` traces, and the corresponding figures in `figures/student/`.
+My Day 10 sweep outputs are committed in `results/student/day10_tau_*.csv`, with the force and altitude comparison plots in `figures/student/`. The MATLAB Day 10 execution script isn't present on `main` yet; the [Day 10 lab record](docs/day10_lab_notes.md) documents the saved results.
 
-I built and verified `simulink/models/day08_baseline.slx` and `simulink/models/day09_drag.slx` manually. I may add the Simulink verification screenshots and detailed numerical checks later.
+## Native Simulink models
 
-I use the supplied companion code as my MATLAB baseline and keep my own executed results and Simulink models here. Days 10–14 are still ahead.
+| Day | Model | Work |
+| --- | --- | --- |
+| 08 | [`day08_baseline.slx`](simulink/models/day08_baseline.slx) | Ideal vertical plant |
+| 09 | [`day09_drag.slx`](simulink/models/day09_drag.slx) | Damped vertical plant |
+| 10 | [`day10_actuator.slx`](simulink/models/day10_actuator.slx) | First-order actuator driving the damped plant |
+
+I built and checked these models manually. I haven't committed separate numerical Simulink validation logs.
+
+My next focus is independent derivation of differential equations, transfer functions, and state-space models before moving on to Day 11.
